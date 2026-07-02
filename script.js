@@ -40,5 +40,32 @@
       applyLang('en');
     });
     applyLang(saved);
+
+    // mobile hamburger menu
+    var navToggle = document.getElementById('nav-toggle');
+    var navRight = document.getElementById('nav-right');
+    if (navToggle && navRight) {
+      navToggle.addEventListener('click', function () {
+        var isOpen = navRight.classList.toggle('open');
+        navToggle.classList.toggle('open', isOpen);
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      // close the menu after a nav link is tapped
+      navRight.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navRight.classList.remove('open');
+          navToggle.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+      // close on resize back to desktop
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 760) {
+          navRight.classList.remove('open');
+          navToggle.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
   });
 })();
